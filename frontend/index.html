@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFT Marketplace</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
+
+  <style>
+    body{
+      background:#0f172a;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding:40px;
+    }
+
+    .box{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      width:500px;
+      margin:auto;
+    }
+
+    input{
+      width:90%;
+      padding:10px;
+      margin:10px;
+      border:none;
+      border-radius:10px;
+    }
+
+    button{
+      padding:12px 20px;
+      border:none;
+      border-radius:10px;
+      background:#2563eb;
+      color:white;
+      cursor:pointer;
+      margin:10px;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>NFT Marketplace Auction</h1>
+
+<button onclick="connectWallet()">
+Connect Wallet
+</button>
+
+<h2>Mint NFT</h2>
+
+<input id="name" placeholder="NFT Name">
+<input id="uri" placeholder="NFT URI">
+
+<button onclick="mintNFT()">
+Mint NFT
+</button>
+
+</div>
+
+<script>
+
+let provider;
+let signer;
+
+const NFT_ADDRESS = "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0";
+
+const nftABI = [
+"function mintNFT(string memory,string memory) public"
+];
+
+async function connectWallet(){
+
+await window.ethereum.request({
+method:'eth_requestAccounts'
+});
+
+provider = new ethers.providers.Web3Provider(window.ethereum);
+
+signer = provider.getSigner();
+
+alert("Wallet Connected");
+
+}
+
+async function mintNFT(){
+
+const nft = new ethers.Contract(
+NFT_ADDRESS,
+nftABI,
+signer
+);
+
+const name = document.getElementById("name").value;
+
+const uri = document.getElementById("uri").value;
+
+const tx = await nft.mintNFT(name,uri);
+
+await tx.wait();
+
+alert("NFT Minted Successfully");
+
+}
+
+</script>
+
+</body>
+</html>
